@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Travel - Explore the Unknown</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="#home" class="logo">Travel<span>X</span></a>
+        <div class="toggleMenu" onclick="toggleMenu();"></div>
+        <ul class="navigation">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <section class="banner" id="home">
+        <video src="travel-video.mp4" autoplay muted loop type="video/mp4" id="bg-video"></video>
+        
+        <div class="fog-container">
+            <div class="fog-img fog-img-first"></div>
+            <div class="fog-img fog-img-second"></div>
+        </div>
+
+        <div class="content">
+            <h2>Explore The<br><span>Unknown</span></h2>
+            <p>Embark on a mystical journey to the hidden gems of the world.</p>
+            <a href="#destinations" class="btn">Book Now</a>
+        </div>
+        
+        <ul class="social-icons">
+            <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+        </ul>
+    </section>
+
+    <section class="sec" id="destinations">
+        <div class="title">
+            <h2>Popular <span>Destinations</span></h2>
+            <p>Discover places you've only seen in your dreams.</p>
+        </div>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=500&q=80" alt="Bali">
+                <div class="card-content">
+                    <h3>Bali, Indonesia</h3>
+                    <p>Ancient temples and lush greenery.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=500&q=80" alt="Kyoto">
+                <div class="card-content">
+                    <h3>Kyoto, Japan</h3>
+                    <p>Walk through the bamboo forest.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80" alt="Thailand">
+                <div class="card-content">
+                    <h3>Phi Phi, Thailand</h3>
+                    <p>Crystal clear waters and islands.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="packages">
+        <div class="title">
+            <h2>Exclusive <span>Packages</span></h2>
+            <p>Curated experiences for every traveler.</p>
+        </div>
+        <div class="card-container">
+            <div class="price-card">
+                <h3>Solo Adventure</h3>
+                <h1>$499</h1>
+                <ul>
+                    <li>5 Days / 4 Nights</li>
+                    <li>3 Star Hotel</li>
+                    <li>Breakfast Included</li>
+                    <li>Local Guide</li>
+                </ul>
+                <a href="#contact" class="btn">Select</a>
+            </div>
+            <div class="price-card popular">
+                <span>Best Value</span>
+                <h3>Couple Retreat</h3>
+                <h1>$899</h1>
+                <ul>
+                    <li>7 Days / 6 Nights</li>
+                    <li>4 Star Resort</li>
+                    <li>All Meals Included</li>
+                    <li>Sunset Cruise</li>
+                </ul>
+                <a href="#contact" class="btn">Select</a>
+            </div>
+            <div class="price-card">
+                <h3>Family Fun</h3>
+                <h1>$1299</h1>
+                <ul>
+                    <li>10 Days / 9 Nights</li>
+                    <li>Private Villa</li>
+                    <li>Car Rental</li>
+                    <li>Theme Park Tickets</li>
+                </ul>
+                <a href="#contact" class="btn">Select</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="about">
+        <div class="row">
+            <div class="col-img">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80" alt="About Us">
+            </div>
+            <div class="col-text">
+                <h2>About <span>Us</span></h2>
+                <p>We are a team of explorers dedicated to finding the most magical places on Earth. Our mission is to provide safe, affordable, and unforgettable travel experiences. We believe that travel is not just about moving from one place to another, but about finding yourself along the way.</p>
+                <br>
+                <p>Founded in 2025, TravelX has served over 10,000 happy travelers.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="contact">
+        <div class="title">
+            <h2>Get In <span>Touch</span></h2>
+            <p>Plan your next adventure with us.</p>
+        </div>
+        <div class="contact-form">
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Message / Package Enquiry" rows="5" required></textarea>
+                <input type="submit" value="Send Message" class="btn">
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 TravelX. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 1. HEADER SCROLL & BACKGROUND PARALLAX EFFECT
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            const video = document.getElementById('bg-video');
+            const scrollValue = window.scrollY;
+
+            // Sticky Header
+            header.classList.toggle('sticky', scrollValue > 0);
+
+            // Background Parallax Effect (Zoom & Blur on Scroll)
+            // Only applies if the user is near the top (hero section)
+            if (scrollValue < 800) {
+                // Scale increases slightly as you scroll down
+                video.style.transform = `scale(${1 + scrollValue / 1000})`;
+                // Opacity drops slightly to focus on content
+                video.style.opacity = `${1 - scrollValue / 800}`;
+                // Optional: Blur effect
+                video.style.filter = `blur(${scrollValue / 50}px)`;
+            }
+        });
+
+        // 2. MOBILE MENU TOGGLE
+        function toggleMenu() {
+            const menuToggle = document.querySelector('.toggleMenu');
+            const navigation = document.querySelector('.navigation');
+            menuToggle.classList.toggle('active');
+            navigation.classList.toggle('active');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.navigation li a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.toggleMenu').classList.remove('active');
+                document.querySelector('.navigation').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

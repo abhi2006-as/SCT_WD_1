@@ -1,0 +1,463 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000;
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ================= NEW BUTTON STYLE (PILL SHAPE) ================= */
+.btn {
+    position: relative;
+    display: inline-block;
+    padding: 12px 40px; /* Wider padding for pill shape */
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    transition: 0.4s ease;
+    
+    /* SHAPE CHANGE: High border radius creates pill shape */
+    border-radius: 50px; 
+    
+    /* Subtle shadow initially */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+    background: #03a9f4; /* Blue background */
+    color: #fff;
+    
+    /* HOVER EFFECT: Lift up and Glow */
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #03a9f4, 0 0 40px #03a9f4; /* Neon Glow */
+}
+
+/* Form Submit Button Specifics to match */
+.contact-form input[type="submit"] {
+    border-radius: 50px; /* Ensure form button is also pill shaped */
+}
+
+/* ================= HEADER ================= */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: 0.5s;
+}
+
+header.sticky {
+    background: #111;
+    padding: 10px 100px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header .logo {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 2em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+header .logo span {
+    color: #03a9f4;
+}
+
+header .navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+}
+
+header .navigation li {
+    margin-left: 20px;
+}
+
+header .navigation li a {
+    text-decoration: none;
+    padding: 6px 15px;
+    color: #fff;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+header .navigation li a:hover {
+    background: #03a9f4;
+    color: #fff;
+    box-shadow: 0 0 10px #03a9f4;
+}
+
+/* ================= HERO SECTION ================= */
+.banner {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Important for keeping zoomed video inside */
+}
+
+.banner video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.1s linear; /* Smoothness for JS scroll effect */
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    text-align: center;
+}
+
+.content h2 {
+    color: #fff;
+    font-size: 5em;
+    line-height: 1.1em;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.content h2 span {
+    color: #03a9f4;
+    font-size: 0.5em;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    display: block;
+}
+
+.content p {
+    color: #fff;
+    font-size: 1.2em;
+    margin: 20px 0;
+    font-weight: 300;
+}
+
+/* ================= GENERAL SECTIONS ================= */
+.sec {
+    padding: 100px;
+    background: #000;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.title h2 {
+    font-size: 2.5em;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.title h2 span {
+    color: #03a9f4;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* ================= DESTINATIONS CARDS ================= */
+.card {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    background: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    transition: 0.5s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.card:hover img {
+    opacity: 0.6;
+}
+
+.card-content {
+    position: absolute;
+    bottom: -100px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(0,0,0,0.8);
+    transition: 0.5s;
+    text-align: center;
+}
+
+.card:hover .card-content {
+    bottom: 0;
+}
+
+/* ================= PACKAGES ================= */
+.price-card {
+    width: 300px;
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.price-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.05);
+}
+
+.price-card.popular {
+    border: 1px solid #03a9f4;
+    position: relative;
+    transform: scale(1.1);
+}
+
+.price-card.popular span {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #03a9f4;
+    padding: 5px 10px;
+    font-size: 0.8em;
+    border-radius: 0 15px 0 10px;
+}
+
+.price-card h1 {
+    font-size: 3em;
+    color: #03a9f4;
+    margin: 20px 0;
+}
+
+.price-card ul {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.price-card ul li {
+    margin: 10px 0;
+    color: #ccc;
+}
+
+/* ================= ABOUT ================= */
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.col-img {
+    flex: 1;
+    min-width: 300px;
+}
+.col-img img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.col-text {
+    flex: 1;
+    padding: 40px;
+    min-width: 300px;
+}
+
+/* ================= CONTACT ================= */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.05);
+    padding: 40px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    outline: none;
+    border-radius: 5px;
+}
+
+.contact-form input[type="submit"] {
+    background: #03a9f4;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.contact-form input[type="submit"]:hover {
+    background: #fff;
+    color: #03a9f4;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #111;
+    padding: 20px;
+    text-align: center;
+    color: #777;
+}
+
+/* ================= FOG & SOCIALS ================= */
+.fog-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+.fog-img {
+    position: absolute;
+    height: 100vh;
+    width: 300vw;
+    z-index: 1;
+    opacity: 0.8;
+    background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/fog1.png') repeat-x;
+    background-size: contain;
+    animation: fog 60s linear infinite;
+}
+.fog-img-second {
+    background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/fog2.png') repeat-x;
+    background-size: contain;
+    animation: fog 40s linear infinite;
+    z-index: 2;
+    top: 20%; 
+}
+@keyframes fog {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-200vw, 0, 0); }
+}
+
+.social-icons {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    z-index: 10;
+}
+.social-icons li { list-style: none; }
+.social-icons li a {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 10px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.5em;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+.social-icons li a:hover {
+    background: #03a9f4;
+    transform: translateY(-5px);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991px) {
+    header, header.sticky {
+        padding: 20px 40px;
+    }
+    .toggleMenu {
+        position: relative;
+        width: 30px;
+        height: 30px;
+        background: url('https://i.ibb.co/HrfVRcx/menu.png');
+        background-size: 30px;
+        cursor: pointer;
+        z-index: 1000;
+        filter: invert(1);
+    }
+    .toggleMenu.active {
+        background: url('https://i.ibb.co/rt3HybH/close.png');
+        background-size: 25px;
+        background-repeat: no-repeat;
+        filter: invert(1);
+    }
+    header .navigation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #000;
+        flex-direction: column;
+        display: none;
+        z-index: 999;
+    }
+    header .navigation.active {
+        display: flex;
+    }
+    header .navigation li a {
+        font-size: 1.5em;
+        margin: 10px 0;
+        display: inline-block;
+    }
+    .sec { padding: 50px 20px; }
+    .content h2 { font-size: 3em; }
+    .price-card.popular { transform: scale(1); }
+}
